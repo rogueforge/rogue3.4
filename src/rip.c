@@ -11,6 +11,7 @@
 #include <ctype.h>
 #include <sys/types.h>
 #include <sys/time.h>
+#include <sys/resource.h>
 #include "mach_dep.h"
 #include "rogue.h"
 
@@ -87,6 +88,7 @@ char monst;
     register int i, j, locked = FALSE;
     register FILE *outf;
     register char *killer;
+    struct rlimit lim;
     bool norec;
 
     norec = !rg_result(amount, flags, monst);
@@ -177,7 +179,8 @@ char monst;
     /*
      * Update the list file, and let go of it, before showing the list
      */
-    if (locked)
+    if (locked
+	&& !(getrlimit(RLIMIT_FSIZE, &lim) == 0 && lim.rlim_cur < sizeof top_ten))
     {
 	fseek(outf, 0L, 0);
 	encwrite((char *) top_ten, sizeof top_ten, outf);
