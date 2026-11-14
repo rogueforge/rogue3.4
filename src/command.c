@@ -736,7 +736,7 @@ passwd()
     msg("Wizard's Password:");
     mpos = 0;
     sp = buf;
-    while ((c = getchar()) != '\n' && c != '\r' && c != '\033')
+    while ((c = readchar()) != '\n' && c != '\r' && c != '\033')
 	if (c == killchar() || c == CTRL('U'))
 	    sp = buf;
 	else if ((c == erasechar() || c == '\b' || c == 0177) && sp > buf)
