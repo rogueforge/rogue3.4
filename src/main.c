@@ -67,12 +67,19 @@ char **envp;
     setbuf(stdout, outbuf);
 
     if ((env = getenv("HOME")) != NULL)
-	strcpy(home, env);
+	strncpy(home, env, sizeof home);
     else if ((pw = getpwuid(getuid())) != NULL)
-	strcpy(home, pw->pw_dir);
+	strncpy(home, pw->pw_dir, sizeof home);
     else
 	home[0] = '\0';
-    strcat(home, "/");
+    /*
+     * A home directory too long to hold with its slash is taken as none:
+     * cut short, it would name another
+     */
+    if (home[sizeof home - 2] != '\0')
+	home[0] = '\0';
+    else
+	strcat(home, "/");
 
     strcpy(file_name, home);
     strcpy(file_name, "rogue.save");

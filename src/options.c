@@ -275,21 +275,29 @@ register char *str;
 		     */
 		    for (str = sp + 1; *str == '='; str++)
 			continue;
-		    if (*str == '~')
-		    {
-			strcpy((char *) op->o_opt, home);
-			start = (char *) op->o_opt + strlen(home);
-			while (*++str == '/')
-			    continue;
-		    }
-		    else
-			start = (char *) op->o_opt;
 		    /*
 		     * Skip to end of string value
 		     */
 		    for (sp = str + 1; *sp && *sp != ','; sp++)
 			continue;
+		    start = (char *) op->o_opt;
 		    strucpy(start, str, sp - str);
+		    /*
+		     * A ~ is the home directory where the two fit together
+		     */
+		    if (*str == '~')
+		    {
+			char rest[MAXSTR];
+
+			for (str++; str < sp && *str == '/'; str++)
+			    continue;
+			strucpy(rest, str, sp - str);
+			if (strlen(home) + strlen(rest) < MAXSTR)
+			{
+			    strcpy(start, home);
+			    strcat(start, rest);
+			}
+		    }
 		}
 		break;
 	    }
