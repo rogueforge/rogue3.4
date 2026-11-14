@@ -10,6 +10,8 @@
 
 #define LINES		rg_lines	/* the size of the screen, as */
 #define COLS		rg_cols		/* the game was started with */
+#define NUMLINES	25		/* the most of the screen the game */
+#define NUMCOLS		80		/* plays on */
 
 extern int rg_lines, rg_cols;
 

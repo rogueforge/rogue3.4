@@ -287,6 +287,10 @@ setup()
 	alarm(CHECKTIME * 60);
     }
 #endif
+    if (LINES > NUMLINES)		/* the top left of a bigger screen */
+	LINES = NUMLINES;
+    if (COLS > NUMCOLS)
+	COLS = NUMCOLS;
     sprintf(prbuf, "%d", LINES);
     setenv("LINES", prbuf, 1);
     sprintf(prbuf, "%d", COLS);
