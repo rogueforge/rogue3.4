@@ -114,6 +114,9 @@ char monst;
     }
 
     signal(SIGINT, SIG_DFL);
+#ifdef SIGTSTP
+    signal(SIGTSTP, SIG_DFL);
+#endif
     if (flags != -1)
     {
 	endwin();
