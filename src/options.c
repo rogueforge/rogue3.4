@@ -273,12 +273,12 @@ register char *str;
 		    /*
 		     * Skip to start of string value
 		     */
-		    for (str = sp + 1; *str == '='; str++)
+		    for (str = *sp ? sp + 1 : sp; *str == '='; str++)
 			continue;
 		    /*
 		     * Skip to end of string value
 		     */
-		    for (sp = str + 1; *sp && *sp != ','; sp++)
+		    for (sp = *str ? str + 1 : str; *sp && *sp != ','; sp++)
 			continue;
 		    start = (char *) op->o_opt;
 		    strucpy(start, str, sp - str);
