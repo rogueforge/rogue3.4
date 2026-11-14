@@ -403,7 +403,7 @@ extern char *a_names[MAXARMORS];	/* Names of armor types */
 extern char *release;			/* Release number of rogue */
 extern char whoami[80];			/* Name of player */
 extern char fruit[80];			/* Favorite fruit */
-extern char huh[80];			/* The last message printed */
+extern char huh[512];			/* The last message printed */
 extern char *s_guess[MAXSCROLLS];	/* Players guess at what scroll is */
 extern char *p_guess[MAXPOTIONS];	/* Players guess at what potion is */
 extern char file_name[80];		/* Save file name */

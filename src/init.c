@@ -38,7 +38,7 @@ char *s_names[MAXSCROLLS];		/* Names of the scrolls */
 char *p_colors[MAXPOTIONS];		/* Colors of the potions */
 char whoami[80];			/* Name of player */
 char fruit[80];				/* Favorite fruit */
-char huh[80];				/* The last message printed */
+char huh[512];				/* The last message printed */
 char *s_guess[MAXSCROLLS];		/* Players guess at what scroll is */
 char *p_guess[MAXPOTIONS];		/* Players guess at what potion is */
 char file_name[80];			/* Save file name */
