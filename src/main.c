@@ -402,6 +402,12 @@ int arg;
 loadav(avg)
 register double *avg;
 {
+#ifdef _POSIX_VERSION
+    int getloadavg();
+
+    if (getloadavg(avg, 3) < 3)
+	avg[0] = avg[1] = avg[2] = 0.0;
+#else
     int buf[3];
 
     if (gldav(buf) < 0)
@@ -409,6 +415,7 @@ register double *avg;
     avg[0] = (double) buf[0] / 256.0;
     avg[1] = (double) buf[1] / 256.0;
     avg[2] = (double) buf[2] / 256.0;
+#endif
 }
 #endif
 
