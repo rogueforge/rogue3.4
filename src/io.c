@@ -7,6 +7,7 @@
 #include <curses.h>
 #include <ctype.h>
 #include <errno.h>
+#include <fcntl.h>
 #include "rogue.h"
 
 /*
@@ -111,17 +112,19 @@ step_ok(ch)
 readchar()
 {
     char c;
+    register int cnt = 0;
 
     if (rg_replay(&c))
 	return c;
     fflush(stdout);
     keep_scr();
-    while (read(0, &c, 1) < 0)
+    for (errno = 0; read(0, &c, 1) <= 0; errno = 0)
 	if (errno == EINTR)
-	{
-	    errno = 0;
 	    keep_scr();
-	}
+	else if (cnt++ > 100)	/* if we are getting infinite EOFs */
+	    auto_save();	/* end the game */
+	else if (errno == EAGAIN)
+	    fcntl(0, F_SETFL, fcntl(0, F_GETFL, 0) & ~O_NONBLOCK);
     rg_key(c);
     return c;
 }
