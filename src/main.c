@@ -212,10 +212,10 @@ fatal(s)
 char *s;
 {
     clear();
-    move(LINES-2, 0);
-    printw("%s", s);
+    move(LINES-1, 0);
     draw(stdscr);
     endwin();
+    printf("%s", s);		/* after endwin(), which may take the screen */
     exit(0);
 }
 

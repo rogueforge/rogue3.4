@@ -121,9 +121,29 @@ char monst;
 #endif
     if (flags != -1)
     {
-	endwin();
-	printf("[Press return to continue]");
-	wait_for('\n');
+	/*
+	 * Ask while the last screen is still up: a terminal that keeps
+	 * the game on a screen of its own takes it away at endwin()
+	 */
+	if (!isendwin())
+	{
+#ifdef SIGTSTP
+	    signal(SIGTSTP, SIG_IGN);	/* a stop would keep curses' modes */
+#endif
+	    mvaddstr(LINES-1, 0, "[Press return to continue]");
+	    clrtoeol();
+	    draw(stdscr);
+	    wait_for('\n');
+	    endwin();
+#ifdef SIGTSTP
+	    signal(SIGTSTP, SIG_DFL);
+#endif
+	}
+	else
+	{
+	    printf("[Press return to continue]");
+	    wait_for('\n');
+	}
     }
     if (!waswizard)
 	locked = lock_score();		/* closing the file lets it go */
