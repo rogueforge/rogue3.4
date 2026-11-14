@@ -12,8 +12,24 @@
 #define COLS		rg_cols		/* the game was started with */
 #define NUMLINES	25		/* the most of the screen the game */
 #define NUMCOLS		80		/* plays on */
+#define MAXSTR		80		/* maximum length of strings */
 
 extern int rg_lines, rg_cols;
+
+/*
+ * While a saved game is played back, nothing is drawn: see rg.c
+ */
+#undef wrefresh
+#define wrefresh(win)	rg_wrefresh(win)
+#undef refresh
+#define refresh()	rg_wrefresh(stdscr)
+#undef erasechar
+#define erasechar()	rg_erasechar()
+#undef killchar
+#define killchar()	rg_killchar()
+#undef CHECKTIME		/* the load check breaks saved games */
+
+bool save_game();
 
 /*
  * Maximum number of different things

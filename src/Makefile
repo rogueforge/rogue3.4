@@ -5,13 +5,16 @@
 HDRS=	rogue.h mach_dep.h
 OBJS=	vers.o main.o rooms.o passages.o command.o move.o fight.o chase.o \
 	init.o things.o potions.o wizard.o list.o io.o rip.o \
-	daemon.o daemons.o weapons.o monsters.o save.o options.o armor.o
+	daemon.o daemons.o weapons.o monsters.o save.o options.o armor.o \
+	rg.o
 POBJS=	vers.po main.po rooms.po passages.po command.po move.po fight.po chase.po \
 	init.po things.po potions.po wizard.po list.po io.po rip.po \
-	daemon.po daemons.po weapons.po monsters.po save.po options.po armor.po
+	daemon.po daemons.po weapons.po monsters.po save.po options.po armor.po \
+	rg.po
 CFILES=	vers.c main.c rooms.c passages.c command.c move.c fight.c chase.c \
 	init.c things.c potions.c wizard.c list.c io.c rip.c \
-	daemon.c daemons.c weapons.c monsters.c save.c options.c armor.c
+	daemon.c daemons.c weapons.c monsters.c save.c options.c armor.c \
+	rg.c
 MISC=	Makefile
 
 #DEFS=

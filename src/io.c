@@ -95,6 +95,8 @@ readchar()
 {
     char c;
 
+    if (rg_replay(&c))
+	return c;
     fflush(stdout);
     keep_scr();
     while (read(0, &c, 1) < 0)
@@ -103,6 +105,7 @@ readchar()
 	    errno = 0;
 	    keep_scr();
 	}
+    rg_key(c);
     return c;
 }
 

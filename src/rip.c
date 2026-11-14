@@ -87,7 +87,9 @@ char monst;
     register int i, j, locked = FALSE;
     register FILE *outf;
     register char *killer;
+    bool norec;
 
+    norec = !rg_result(amount, flags, monst);
     /*
      * Open file and read list
      */
@@ -144,6 +146,8 @@ char monst;
 	    printf("[Press return to continue]");
 	    wait_for('\n');
 	}
+	if (norec)
+	    printf("\nSorry, no record of this game could be written.\n");
     }
     if (!waswizard)
 	locked = lock_score();		/* closing the file lets it go */

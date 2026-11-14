@@ -103,12 +103,13 @@ char **envp;
     }
 #endif
     if (argc == 2)
-	if (!restore(argv[1], envp)) /* Note: restore will never return */
+	if (!restore(argv[1], envp)) /* Note: restore will now return */
 	    exit(1);
-    if (wizard && getenv("SEED") != NULL)
-	dnum = atoi(getenv("SEED"));
-    else
-	dnum = getpid();
+    if (!rg_playing())			/* a game played back has its own */
+	if (wizard && getenv("SEED") != NULL)
+	    dnum = atoi(getenv("SEED"));
+	else
+	    dnum = getpid();
     if (wizard)
 	printf("Hello %s, welcome to dungeon #%d", whoami, dnum);
     else

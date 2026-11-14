@@ -40,6 +40,7 @@ command()
 	    else if (count) ch = countch;
 	    else
 	    {
+		rg_safe();
 		ch = readchar();
 		if (mpos != 0 && !running)	/* Erase message if its there */
 		    msg("");
@@ -196,7 +197,7 @@ command()
 		    }
 		    else
 		    {
-			if (wizard = passwd())
+			if (wizard = rg_passwd())
 			{
 			    msg("You are suddenly as smart as Ken Arnold in dungeon #%d", dnum);
 			    waswizard = TRUE;
@@ -653,6 +654,15 @@ shell()
     int ret_status;
 
     /*
+     * A saved game being played back runs no shell and leaves the
+     * terminal alone: it only takes the key that ended the one it ran
+     */
+    if (rg_playing())
+    {
+	wait_for('\n');
+	return;
+    }
+    /*
      * Set the terminal back to original mode
      */
     sh = getenv("SHELL");
@@ -722,9 +732,9 @@ passwd()
     mpos = 0;
     sp = buf;
     while ((c = getchar()) != '\n' && c != '\r' && c != '\033')
-	if (c == killchar())
+	if (c == killchar() || c == CTRL('U'))
 	    sp = buf;
-	else if (c == erasechar() && sp > buf)
+	else if ((c == erasechar() || c == '\b' || c == 0177) && sp > buf)
 	    sp--;
 	else
 	    *sp++ = c;
