@@ -123,6 +123,43 @@ char monst;
 #ifdef SIGTSTP
     signal(SIGTSTP, SIG_DFL);
 #endif
+    if (!waswizard)
+	locked = lock_score();		/* closing the file lets it go */
+    encread((char *) top_ten, sizeof top_ten, fd);
+    /*
+     * Insert her in list if need be
+     */
+    if (locked)
+    {
+	for (i = 0; i < 10; i++)
+	    if (amount > top_ten[i].sc_score)
+		break;
+	if (i < 10)
+	{
+	    for (j = 9; j > i; j--)
+		top_ten[j] = top_ten[j-1];
+	    top_ten[i].sc_score = amount;
+	    strcpy(top_ten[i].sc_name, whoami);
+	    top_ten[i].sc_flags = flags;
+	    if (flags == 2)
+		top_ten[i].sc_level = max_level;
+	    else
+		top_ten[i].sc_level = level;
+	    top_ten[i].sc_monster = monst;
+	}
+    }
+    /*
+     * Update the list file, and let go of it, before waiting for the
+     * player, who may never come back
+     */
+    if (locked
+	&& !(getrlimit(RLIMIT_FSIZE, &lim) == 0 && lim.rlim_cur < sizeof top_ten))
+    {
+	fseek(outf, 0L, 0);
+	encwrite((char *) top_ten, sizeof top_ten, outf);
+    }
+    fclose(outf);
+    fd = -1;
     if (flags != -1)
     {
 	/*
@@ -151,41 +188,6 @@ char monst;
 	if (norec)
 	    printf("\nSorry, no record of this game could be written.\n");
     }
-    if (!waswizard)
-	locked = lock_score();		/* closing the file lets it go */
-    encread((char *) top_ten, sizeof top_ten, fd);
-    /*
-     * Insert her in list if need be
-     */
-    if (locked)
-    {
-	for (i = 0; i < 10; i++)
-	    if (amount > top_ten[i].sc_score)
-		break;
-	if (i < 10)
-	{
-	    for (j = 9; j > i; j--)
-		top_ten[j] = top_ten[j-1];
-	    top_ten[i].sc_score = amount;
-	    strcpy(top_ten[i].sc_name, whoami);
-	    top_ten[i].sc_flags = flags;
-	    if (flags == 2)
-		top_ten[i].sc_level = max_level;
-	    else
-		top_ten[i].sc_level = level;
-	    top_ten[i].sc_monster = monst;
-	}
-    }
-    /*
-     * Update the list file, and let go of it, before showing the list
-     */
-    if (locked
-	&& !(getrlimit(RLIMIT_FSIZE, &lim) == 0 && lim.rlim_cur < sizeof top_ten))
-    {
-	fseek(outf, 0L, 0);
-	encwrite((char *) top_ten, sizeof top_ten, outf);
-    }
-    fclose(outf);
     /*
      * Print the list
      */
