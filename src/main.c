@@ -10,6 +10,7 @@
 #include <curses.h>
 #include <signal.h>
 #include <pwd.h>
+#include <fcntl.h>
 #include "mach_dep.h"
 #include "rogue.h"
 
@@ -211,7 +212,17 @@ char **envp;
  */
 open_score()
 {
-    fd = open(SCOREFILE, 2);
+    register int i;
+
+    while ((i = open("/dev/null", O_RDWR)) >= 0 && i < 3)
+	continue;
+    if (i >= 3)
+	close(i);
+    if ((fd = open(SCOREFILE, 2)) >= 0 && fd < 3)
+    {
+	close(fd);		/* there was no /dev/null to open there */
+	fd = -1;
+    }
     if ((setregid(getgid(), getgid()) < 0 || setreuid(getuid(), getuid()) < 0)
 	&& (getegid() != getgid() || geteuid() != getuid()))
     {
