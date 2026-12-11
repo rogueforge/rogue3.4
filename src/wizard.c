@@ -242,13 +242,20 @@ int amt;
  */
 teleport()
 {
-    register int rm;
+    register int rm, cnt;
     coord c;
 
     c = hero;
     mvwaddch(cw, hero.y, hero.x, mvwinch(stdscr, hero.y, hero.x));
+    cnt = 0;
     do
     {
+	if (cnt++ >= MAXTELE)
+	{
+	    hero = c;			/* nowhere to go */
+	    rm = -1;
+	    break;
+	}
 	rm = rnd_room();
 	rnd_pos(&rooms[rm], &hero);
     } until(winat(hero.y, hero.x) == FLOOR);

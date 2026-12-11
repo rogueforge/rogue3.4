@@ -40,6 +40,7 @@ bool save_game();
 #define MAXOBJ 9
 #define MAXPACK 22
 #define MAXTRAPS 10
+#define MAXTELE 10000		/* tries at a place to teleport to */
 #define	NUMTHINGS 5	/* number of types of things (potion, scroll, food, weapon, armor) */
 
 /*
