@@ -104,9 +104,8 @@ char monst;
 	"quit",
 	"A total winner",
     };
-    if (fd < 0)
+    if (fd < 0 || (outf = fdopen(fd, "w")) == NULL)
 	return;
-    outf = fdopen(fd, "w");
 
     memset((char *) top_ten, 0, sizeof top_ten);
     for (i = 0; i < 10; i++)
