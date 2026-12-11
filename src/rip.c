@@ -90,7 +90,7 @@ char monst;
     register FILE *outf;
     register char *killer, *why = NULL;
     struct rlimit lim;
-    sigset_t set, oset;
+    sigset_t set, oset, hold;
     bool norec;
 
     norec = !rg_result(amount, flags, monst);
@@ -124,6 +124,10 @@ char monst;
     {				/* the score goes in before either ends it */
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
+	sigemptyset(&hold);	/* and before a hangup or a terminate */
+	sigaddset(&hold, SIGHUP);
+	sigaddset(&hold, SIGTERM);
+	sigprocmask(SIG_BLOCK, &hold, (sigset_t *) NULL);
     }
 #ifdef SIGWINCH
     signal(SIGWINCH, SIG_IGN);
@@ -184,6 +188,7 @@ char monst;
     sigprocmask(SIG_SETMASK, &oset, (sigset_t *) NULL);
     if (flags != -1)
     {
+	sigprocmask(SIG_UNBLOCK, &hold, (sigset_t *) NULL);
 	signal(SIGINT, SIG_DFL);	/* the waits can be cut short again */
 	signal(SIGQUIT, endit);
 	/*
