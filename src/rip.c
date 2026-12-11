@@ -118,7 +118,13 @@ char monst;
 	top_ten[i].sc_monster = RN;
     }
 
-    signal(SIGINT, SIG_DFL);
+    if (flags == -1)
+	signal(SIGINT, SIG_DFL);
+    else
+    {				/* the score goes in before either ends it */
+	signal(SIGINT, SIG_IGN);
+	signal(SIGQUIT, SIG_IGN);
+    }
 #ifdef SIGWINCH
     signal(SIGWINCH, SIG_IGN);
 #endif
@@ -178,6 +184,8 @@ char monst;
     sigprocmask(SIG_SETMASK, &oset, (sigset_t *) NULL);
     if (flags != -1)
     {
+	signal(SIGINT, SIG_DFL);	/* the waits can be cut short again */
+	signal(SIGQUIT, endit);
 	/*
 	 * Ask while the last screen is still up: a terminal that keeps
 	 * the game on a screen of its own takes it away at endwin()
